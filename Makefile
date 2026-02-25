@@ -16,5 +16,3 @@ run: ## Run the application
 deps: ## Download dependencies
 	go mod download
 	go mod tidy
-
-.DEFAULT_GOAL := help

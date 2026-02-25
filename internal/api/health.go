@@ -7,5 +7,5 @@ import (
 )
 
 func (s *Server) Health(ctx *echo.Context) error {
-	return ctx.NoContent(http.StatusOK)
+	return ctx.JSON(http.StatusOK, map[string]string{"status": "ok"})
 }

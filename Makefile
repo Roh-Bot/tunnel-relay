@@ -11,7 +11,7 @@ build: ## Build the application
 	@echo "Build successful"
 
 run: ## Run the application
-	go run --race cmd/tunnel-relay/main.go
+	go run cmd/tunnel-relay/main.go
 
 deps: ## Download dependencies
 	go mod download

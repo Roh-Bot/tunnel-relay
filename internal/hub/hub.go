@@ -27,6 +27,9 @@ func NewHub(appCtx *appcontext.ApplicationContext) *Hub {
 }
 
 func (h *Hub) Run() {
+	defer func() {
+		log.Println("Closed Hub Runner")
+	}()
 	for {
 		select {
 		case client := <-h.register:
@@ -59,11 +62,18 @@ func (h *Hub) Run() {
 }
 
 func (h *Hub) Register(c *Client) {
-	h.register <- c
+	select {
+	case h.register <- c:
+	case <-h.appCtx.Context().Done():
+	}
 }
 
 func (h *Hub) Unregister(c *Client) {
-	h.unregister <- c
+	select {
+	case h.unregister <- c:
+	case <-h.appCtx.Context().Done():
+		// Hub is shutting down, ignore
+	}
 }
 
 func (h *Hub) GetClients() []string {

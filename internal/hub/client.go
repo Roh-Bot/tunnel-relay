@@ -44,7 +44,10 @@ func (c *Client) readPump() {
 	defer func() {
 		log.Printf("[READ_PUMP][client=%s] exiting read loop", c.id)
 		c.hub.Unregister(c)
+		log.Printf("[READ_PUMP][client=%s] unregisterd read loop", c.id)
 		c.close()
+		log.Printf("[READ_PUMP][client=%s] closed client read loop", c.id)
+		log.Printf("[READ_PUMP][client=%s] exited read loop", c.id)
 	}()
 
 	c.conn.SetReadLimit(512)
@@ -83,6 +86,7 @@ func (c *Client) writePump() {
 		log.Printf("[WRITE_PUMP][client=%s] stopping writePump", c.id)
 		ticker.Stop()
 		c.close()
+		log.Printf("[WRITE_PUMP][client=%s] stopped writePump", c.id)
 	}()
 
 	for {
